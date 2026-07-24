@@ -1,0 +1,183 @@
+    body { font-family: 'Inter', sans-serif; }
+    .hidden-page { display: none !important; }
+
+    /* ── Admin gate ───────────────────────────── */
+    .bg-dark {
+      background-color: #0a1628;
+      background-image:
+        linear-gradient(135deg, #0a1628 0%, #0d2137 50%, #0a1628 100%),
+        linear-gradient(rgba(0,200,83,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,200,83,0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+      min-height: 100vh;
+    }
+    .gate-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+    }
+    .gate-card:hover {
+      background: rgba(255,255,255,0.09);
+      border-color: rgba(0,200,83,0.45);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35), 0 0 0 1px rgba(0,200,83,0.25);
+    }
+    .gate-card { transition: all 0.3s ease; }
+    .input-dark {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: white;
+    }
+    .input-dark:focus {
+      border-color: #00C853;
+      box-shadow: 0 0 0 3px rgba(0,200,83,0.15);
+      outline: none;
+      background: rgba(255,255,255,0.08);
+    }
+    .input-dark::placeholder { color: rgba(255,255,255,0.3); }
+    .btn-green { background: #00C853; transition: all 0.2s; }
+    .btn-green:hover { background: #00A846; transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0,200,83,0.35); }
+    .glow-green { box-shadow: 0 0 30px rgba(0,200,83,0.2); }
+    .modal-overlay { background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); }
+    .modal-box {
+      background: #0d2137;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .shake { animation: shake 0.4s ease; }
+    @keyframes shake { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-8px);} 75%{transform:translateX(8px);} }
+    .slide-up { animation: slideUp 0.5s ease-out; }
+    @keyframes slideUp { from{opacity:0;transform:translateY(30px);} to{opacity:1;transform:translateY(0);} }
+    .pulse-dot { animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+    .pin-input { letter-spacing: 0.5em; font-size: 1.5rem; text-align: center; }
+    .eye-btn { color: rgba(255,255,255,0.4); }
+    .eye-btn:hover { color: rgba(255,255,255,0.8); }
+
+    /* ── Loket / pesan ────────────────────────── */
+    .bg-pattern {
+      background-color: #f0fdf4;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2300C853' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .autocomplete-dropdown { max-height: 220px; overflow-y: auto; }
+    .autocomplete-item:hover { background-color: #f0fdf4; }
+    .input-focus:focus { border-color: #00C853; box-shadow: 0 0 0 3px rgba(0,200,83,0.15); outline: none; }
+    .btn-primary { background: #00C853; transition: all 0.2s; }
+    .btn-primary:hover { background: #00A846; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,200,83,0.35); }
+    .btn-primary:active { transform: translateY(0); }
+    .card-shadow { box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+    .slide-in { animation: slideIn 0.4s ease-out; }
+    @keyframes slideIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+    .badge-spinning { background:#E8F5E9; color:#1B5E20; border:1px solid #A5D6A7; }
+    .badge-denim    { background:#E3F2FD; color:#0D47A1; border:1px solid #90CAF9; }
+    .badge-umum     { background:#FFF8E1; color:#E65100; border:1px solid #FFCC80; }
+    .badge-other    { background:#F3F4F6; color:#374151; border:1px solid #D1D5DB; }
+    .divisi-banner-spinning { background: linear-gradient(135deg,#E8F5E9,#C8E6C9); border:1.5px solid #A5D6A7; }
+    .divisi-banner-denim    { background: linear-gradient(135deg,#E3F2FD,#BBDEFB); border:1.5px solid #90CAF9; }
+    .divisi-banner-umum     { background: linear-gradient(135deg,#FFF8E1,#FFE0B2); border:1.5px solid #FFCC80; }
+    .divisi-preset { border-color: #00C853 !important; background: #f0fdf4 !important; color: #166534 !important; font-weight: 600; }
+
+    /* ── Catalog ──────────────────────────────── */
+    .card-hover { transition: all 0.2s; }
+    .card-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+    .cart-panel { transition: transform 0.3s ease; }
+    .cart-panel.open { transform: translateX(0); }
+    .cart-panel.closed { transform: translateX(100%); }
+    .overlay { transition: opacity 0.3s; }
+    .badge-pulse { animation: badgePulse 0.3s ease; }
+    @keyframes badgePulse { 0%{transform:scale(1);} 50%{transform:scale(1.4);} 100%{transform:scale(1);} }
+    .category-btn.active { background: #00C853; color: white; border-color: #00C853; }
+    .qty-btn { transition: all 0.15s; }
+    .qty-btn:hover { background: #00C853; color: white; }
+    .stock-low { color: #f59e0b; }
+    .stock-ok { color: #00C853; }
+    .stock-out { color: #ef4444; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+    /* ── Queue ────────────────────────────────── */
+    .ticket-card {
+      background: white;
+      border: 2px dashed #00C853;
+      position: relative;
+    }
+    .ticket-card::before, .ticket-card::after {
+      content: '';
+      position: absolute;
+      width: 28px; height: 28px;
+      background: #f0fdf4;
+      border-radius: 50%;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .ticket-card::before { left: -14px; }
+    .ticket-card::after { right: -14px; }
+    .ticket-card-history {
+      border: 2px solid #cbd5e1;
+    }
+    .ticket-card-history::before, .ticket-card-history::after {
+      background: #f8fafc;
+    }
+    .queue-number {
+      font-size: 5rem;
+      font-weight: 800;
+      color: #00C853;
+      line-height: 1;
+      letter-spacing: -2px;
+    }
+    .status-badge-queue { display: inline-flex; align-items: center; gap: 6px; }
+    .pulse-ring {
+      animation: pulseRing 2s infinite;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(0,200,83,0.4); }
+      70% { box-shadow: 0 0 0 10px rgba(0,200,83,0); }
+      100% { box-shadow: 0 0 0 0 rgba(0,200,83,0); }
+    }
+    .progress-step { transition: all 0.5s ease; }
+    .progress-step.active .step-dot { background: #00C853; }
+    .progress-step.active .step-label { color: #00C853; font-weight: 600; }
+    .progress-step.done .step-dot { background: #00C853; }
+    .progress-step.done .step-line { background: #00C853; }
+    .step-dot { width: 12px; height: 12px; border-radius: 50%; background: #e5e7eb; transition: all 0.5s; }
+    .step-line { height: 2px; flex: 1; background: #e5e7eb; transition: all 0.5s; }
+    .queue-row { transition: all 0.3s; }
+    .queue-row.highlight { background: #f0fdf4; }
+    .print-btn:hover { background: #00A846; }
+    @media print {
+      .no-print { display: none !important; }
+      .ticket-card { border: 2px solid #00C853; }
+    }
+
+    /* ── Admin Gudang ─────────────────────────── */
+    .sidebar-gudang { width: 240px; min-height: 100vh; background: #0d1f2d; }
+    .sidebar-item-gudang { transition: all 0.2s; }
+    .sidebar-item-gudang:hover, .sidebar-item-gudang.active { background: rgba(0,200,83,0.12); color: #00C853; }
+    .sidebar-item-gudang.active { border-left: 3px solid #00C853; }
+    .stat-card { transition: all 0.2s; }
+    .stat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    .status-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .status-waiting { background: #fef3c7; color: #92400e; }
+    .status-processing { background: #dbeafe; color: #1e40af; }
+    .status-ready { background: #d1fae5; color: #065f46; }
+    .status-done { background: #f3f4f6; color: #6b7280; }
+    .status-revised { background: #fce7f3; color: #9d174d; }
+    .btn-danger { background: #ef4444; transition: all 0.2s; }
+    .btn-danger:hover { background: #dc2626; }
+    .table-row:hover { background: #f8fafc; }
+    .tab-btn.active { border-bottom: 2px solid #00C853; color: #00C853; font-weight: 600; }
+    @media (max-width: 768px) { .sidebar-gudang { display: none; } .main-content-gudang { margin-left: 0 !important; } .sidebar-hr { display: none; } .main-content-hr { margin-left: 0 !important; } }
+
+    /* ── Admin HR ─────────────────────────────── */
+    .sidebar-hr { width: 240px; min-height: 100vh; background: #1e1b4b; }
+    .sidebar-item-hr { transition: all 0.2s; }
+    .sidebar-item-hr:hover, .sidebar-item-hr.active { background: rgba(99,102,241,0.15); color: #818cf8; }
+    .sidebar-item-hr.active { border-left: 3px solid #818cf8; }
+    .btn-indigo { background: #6366f1; transition: all 0.2s; }
+    .btn-indigo:hover { background: #4f46e5; }
+    .shift-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .shift-ns { background: #fef3c7; color: #92400e; }
+    .shift-a { background: #dbeafe; color: #1e40af; }
+    .shift-b { background: #ede9fe; color: #5b21b6; }
+    .shift-c { background: #dcfce7; color: #166534; }

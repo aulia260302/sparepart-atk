@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Sparepart & ATK — Triputra Group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#00C853',
+            'primary-dark': '#00A846',
+            'primary-light': '#E8F5E9',
+            'primary-mid': '#C8E6C9',
+          },
+          fontFamily: { inter: ['Inter', 'sans-serif'] },
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════ PAGE: ADMIN GATE ═══════════════════════════════ -->
+<section id="page-admin" class="bg-dark">
+
+  <header class="border-b border-white/5 px-6 py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center glow-green">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 10V7"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-white/40 text-xs">Triputra Group</p>
+          <p class="text-white font-bold text-sm">Sistem Pemesanan Sparepart & ATK</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-1.5 text-xs text-white/40">
+          <span class="w-2 h-2 rounded-full bg-primary pulse-dot"></span>
+          <span id="liveClock"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex flex-col items-center justify-center min-h-[calc(100vh-73px)] px-4 py-12">
+
+    <div class="text-center mb-12 slide-up">
+      <div class="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 px-4 py-2 rounded-full mb-6">
+        <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+        </svg>
+        <span class="text-primary text-xs font-semibold uppercase tracking-wider">Akses Terbatas</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-black text-white mb-3">
+        GATE SYSTEM GUDANG
+      </h1>
+      <p class="text-primary font-bold text-lg">Spare Part — Triputra Group</p>
+      <p class="text-white/40 text-sm mt-2">Pilih portal akses sesuai peran Anda</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-6 w-full max-w-2xl slide-up">
+
+      <div class="gate-card rounded-2xl p-7 cursor-pointer" onclick="Admin.openModal('gudang')">
+        <div class="w-14 h-14 rounded-2xl bg-primary/15 border border-primary/20 flex items-center justify-center mb-5">
+          <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+          </svg>
+        </div>
+        <h2 class="text-white font-bold text-xl mb-2">Admin Gudang</h2>
+        <p class="text-white/50 text-sm leading-relaxed mb-5">Kelola antrean permintaan barang, verifikasi order, proses pengeluaran, dan riwayat transaksi gudang.</p>
+        <div class="flex items-center gap-2 text-primary text-sm font-semibold">
+          <span>Masuk ke Dashboard</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="gate-card rounded-2xl p-7 cursor-pointer" onclick="Admin.openModal('hr')">
+        <div class="w-14 h-14 rounded-2xl bg-blue-500/15 border border-blue-500/20 flex items-center justify-center mb-5">
+          <svg class="w-7 h-7 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+        </div>
+        <h2 class="text-white font-bold text-xl mb-2">Personalia (HR)</h2>
+        <p class="text-white/50 text-sm leading-relaxed mb-5">Manajemen data karyawan, mapping divisi, sub-divisi, pos kerja, jabatan, dan shift operasional.</p>
+        <div class="flex items-center gap-2 text-blue-400 text-sm font-semibold">
+          <span>Masuk ke Dashboard</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-white/20 text-xs mt-10 text-center">
+      🔒 Akses dilindungi kata sandi · Semua aktivitas dicatat dalam log sistem
+    </p>
+  </main>
+
+  <div id="passwordModal" class="fixed inset-0 z-50 hidden flex items-center justify-center px-4">
+    <div class="modal-overlay absolute inset-0" onclick="Admin.closeModal()"></div>
+    <div class="modal-box relative rounded-2xl p-8 w-full max-w-sm z-10 slide-up">
+      <button onclick="Admin.closeModal()" class="absolute top-4 right-4 text-white/30 hover:text-white/70 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div id="modalIcon" class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-5"></div>
+      <h3 id="gateModalTitle" class="text-white font-bold text-xl text-center mb-1">-</h3>
+      <p id="modalSubtitle" class="text-white/40 text-sm text-center mb-6">Masukkan kata sandi untuk melanjutkan</p>
+
+      <div class="relative mb-4">
+        <input
+          type="password"
+          id="passwordInput"
+          placeholder="Kata sandi..."
+          class="input-dark w-full rounded-xl px-4 py-3.5 text-sm pin-input"
+          onkeydown="if(event.key==='Enter') Admin.verifyPassword()"
+          maxlength="20"
+        />
+        <button class="eye-btn absolute right-3 top-1/2 -translate-y-1/2 p-1" onclick="Admin.togglePasswordVisibility()">
+          <svg id="eyeIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+          </svg>
+        </button>
+      </div>
+
+      <p id="passwordError" class="text-red-400 text-xs text-center mb-4 hidden">❌ Kata sandi salah. Coba lagi.</p>
+      <p class="text-white/20 text-xs text-center mb-5">Demo: Admin Gudang = <span class="text-primary/60 font-mono">gudang123</span> · HR = <span class="text-blue-400/60 font-mono">hr2025</span></p>
+
+      <button onclick="Admin.verifyPassword()" class="btn-green w-full text-white font-semibold py-3.5 rounded-xl text-sm">
+        Masuk
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ PAGE: LOKET (pesan) ═══════════════════════════════ -->
+<section id="page-loket" class="bg-pattern min-h-screen flex flex-col hidden-page">
+
+  <header class="bg-white border-b border-gray-100 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 10V7"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-xs text-gray-400 leading-none">Triputra Group</p>
+          <p class="font-bold text-sm text-gray-800 leading-tight">Sistem Pemesanan Sparepart & ATK Online</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="hidden sm:flex items-center gap-1.5 text-xs text-gray-500 bg-gray-50 px-3 py-1.5 rounded-full border border-gray-200">
+          <span class="w-2 h-2 rounded-full bg-primary pulse-dot"></span>
+          Sistem Aktif
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-start justify-center px-4 py-10">
+    <div class="w-full max-w-4xl slide-in">
+
+      <div class="text-center mb-6">
+        <h1 class="text-xl font-extrabold text-gray-900 leading-tight">
+          Sistem Pemesanan Sparepart &amp; ATK Online
+        </h1>
+        <p class="text-xs text-gray-400 mt-0.5">Triputra Group — Portal Pemesanan Internal Karyawan</p>
+      </div>
+
+      <div class="flex flex-col lg:flex-row gap-6 justify-center items-start">
+      <div class="w-full max-w-md">
+
+      <div id="divisionBanner" class="hidden mb-4 rounded-xl px-4 py-3 flex items-center gap-3">
+        <div id="divisionBannerIcon" class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-white text-sm font-bold"></div>
+        <div>
+          <p id="divisionBannerTitle" class="text-sm font-bold"></p>
+          <p id="divisionBannerSub" class="text-xs opacity-75"></p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl card-shadow p-8 border border-gray-100">
+        <div class="text-center mb-8">
+          <div class="w-16 h-16 rounded-2xl bg-primary-light flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+          </div>
+          <h2 class="text-2xl font-bold text-gray-900">Selamat Datang</h2>
+          <p class="text-gray-500 text-sm mt-1">Masukkan data Anda untuk melanjutkan pemesanan</p>
+        </div>
+
+        <form id="loginForm" class="space-y-5" onsubmit="Loket.handleLogin(event)">
+
+          <div class="relative">
+            <label class="block text-sm font-semibold text-gray-700 mb-1.5">
+              Nama Karyawan <span class="text-red-500">*</span>
+            </label>
+            <div class="relative">
+              <input
+                type="text"
+                id="namaInput"
+                placeholder="Ketik nama Anda..."
+                autocomplete="off"
+                class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm input-focus transition-all bg-gray-50 focus:bg-white"
+                oninput="Loket.handleNamaInput(this.value)"
+                onblur="setTimeout(()=>Loket.closeDropdown(),200)"
+              />
+              <div id="namaDropdown" class="hidden absolute z-20 w-full mt-1 bg-white border border-gray-200 rounded-xl card-shadow autocomplete-dropdown">
+              </div>
+            </div>
+            <p id="namaHint" class="text-xs text-green-600 mt-1 hidden font-medium">✓ Data ditemukan dari sistem HR</p>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1.5">NIK Karyawan</label>
+            <input
+              type="text"
+              id="nikInput"
+              placeholder="Otomatis terisi..."
+              readonly
+              class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm bg-gray-100 text-gray-500 cursor-not-allowed"
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1.5">
+              Divisi / Departemen
+              <span id="divisiPresetBadge" class="hidden ml-2 text-xs font-semibold px-2 py-0.5 rounded-full"></span>
+            </label>
+            <input
+              type="text"
+              id="divisiInput"
+              placeholder="Otomatis terisi dari data HR..."
+              readonly
+              class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm bg-gray-100 text-gray-500 cursor-not-allowed transition-all"
+            />
+            <p id="divisiPresetNote" class="hidden text-xs text-green-600 mt-1 font-medium">✓ Divisi sudah diatur sesuai link akses Anda</p>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1.5">Jabatan</label>
+            <input
+              type="text"
+              id="jabatanInput"
+              placeholder="Otomatis terisi..."
+              readonly
+              class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm bg-gray-100 text-gray-500 cursor-not-allowed"
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1.5">
+              Tujuan / Keperluan <span class="text-red-500">*</span>
+            </label>
+            <select
+              id="tujuanSelect"
+              class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm input-focus transition-all bg-gray-50 focus:bg-white appearance-none cursor-pointer"
+            >
+              <option value="">-- Pilih Keperluan --</option>
+              <option value="Kebutuhan Kantor (ATK)">📋 Kebutuhan Kantor (ATK)</option>
+              <option value="Return Barang ATK">↩️ Return Barang ATK</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1.5">Catatan Tambahan <span class="text-gray-400 font-normal">(opsional)</span></label>
+            <textarea
+              id="catatanInput"
+              rows="2"
+              placeholder="Keterangan tambahan jika diperlukan..."
+              class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm input-focus transition-all bg-gray-50 focus:bg-white resize-none"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="btn-primary w-full text-white font-semibold py-3.5 rounded-xl text-sm flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+            Lanjut ke Katalog Barang
+          </button>
+        </form>
+
+        <div class="mt-6 p-4 bg-primary-light rounded-xl border border-primary-mid">
+          <p class="text-xs text-green-800 font-medium flex items-start gap-2">
+            <svg class="w-4 h-4 text-primary flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+            </svg>
+            Data karyawan tersinkronisasi otomatis dari sistem HR. Divisi dan jabatan akan terisi setelah nama dipilih.
+          </p>
+        </div>
+
+      </div>
+      </div>
+
+      <div id="riwayatCard" class="hidden w-full max-w-md lg:w-80 lg:flex-shrink-0 bg-white rounded-2xl card-shadow p-5 border border-gray-100 lg:sticky lg:top-24">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-bold text-gray-900 text-sm">Riwayat Pesanan Divisi Ini</h3>
+          <span id="riwayatCount" class="text-xs font-semibold text-gray-400">0 pesanan</span>
+        </div>
+        <div id="riwayatList" class="space-y-2 max-h-[28rem] overflow-y-auto pr-1"></div>
+      </div>
+
+      </div>
+
+      <p class="text-center text-xs text-gray-400 mt-6">
+        Sistem Pemesanan Internal · Triputra Group © 2025
+      </p>
+    </div>
+  </main>
+</section>
+
+<!-- ═══════════════════════════════ PAGE: CATALOG ═══════════════════════════════ -->
+<section id="page-catalog" class="bg-gray-50 min-h-screen hidden-page">
+
+  <header class="bg-white border-b border-gray-100 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 flex-shrink-0">
+        <a href="#" onclick="event.preventDefault(); history.back();" class="flex items-center gap-2 text-gray-400 hover:text-primary transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+          </svg>
+        </a>
+        <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 10V7"/>
+          </svg>
+        </div>
+        <div class="hidden sm:block">
+          <p class="text-xs text-gray-400 leading-none">Triputra Group</p>
+          <p class="font-bold text-sm text-gray-800">Katalog Sparepart & ATK</p>
+        </div>
+      </div>
+
+      <div class="flex-1 max-w-md">
+        <div class="relative">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Cari barang..."
+            class="w-full pl-9 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm input-focus bg-gray-50 focus:bg-white"
+            oninput="Catalog.filterProducts()"
+          />
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <div id="userBadge" class="hidden sm:flex items-center gap-2 bg-primary-light px-3 py-1.5 rounded-lg">
+          <div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center">
+            <span id="userInitial" class="text-white text-xs font-bold">?</span>
+          </div>
+          <span id="userName" class="text-xs font-semibold text-green-800">-</span>
+        </div>
+        <button onclick="Catalog.toggleCart()" class="relative p-2.5 bg-primary text-white rounded-xl hover:bg-primary-dark transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span id="cartBadge" class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center hidden">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="sessionBanner" class="bg-primary-light border-b border-primary-mid px-4 py-2">
+    <div class="max-w-7xl mx-auto flex items-center justify-between text-xs">
+      <span class="text-green-800">
+        👤 <span id="bannerName">-</span> · <span id="bannerDivisi" class="font-semibold px-2 py-0.5 rounded-full text-xs" style="background:#E8F5E9;color:#1B5E20;">-</span> · Keperluan: <span id="bannerTujuan" class="font-semibold">-</span>
+      </span>
+      <a href="index.html?mode=loket" class="text-primary hover:underline font-medium">Ganti Sesi</a>
+    </div>
+  </div>
+
+  <div id="revisiBanner" class="hidden bg-orange-50 border-b border-orange-200 px-4 py-2">
+    <div class="max-w-7xl mx-auto text-xs text-orange-700 font-medium">
+      ✏️ Mode Revisi — Order <span id="revisiOrderIdLabel" class="font-mono">-</span>. Ubah barang di keranjang lalu klik "Simpan Revisi". Order akan tetap berstatus Diproses.
+    </div>
+  </div>
+
+  <div id="returnModeBanner" class="hidden bg-blue-50 border-b border-blue-200 px-4 py-2">
+    <div class="max-w-7xl mx-auto text-xs text-blue-700 font-medium">
+      🔄 Mode Return / Tukar Barang — pilih barang yang ingin Anda kembalikan atau tukar beserta jumlahnya, lalu kirim permintaan.
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="flex gap-2 overflow-x-auto pb-2 mb-6 scrollbar-hide">
+      <button class="category-btn active flex-shrink-0 px-4 py-2 rounded-xl border border-gray-200 text-sm font-medium transition-all" onclick="Catalog.filterCategory('all', this)">
+        Semua
+      </button>
+      <button class="category-btn flex-shrink-0 px-4 py-2 rounded-xl border border-gray-200 text-sm font-medium bg-white transition-all" onclick="Catalog.filterCategory('sparepart', this)">
+        🔧 Sparepart Mesin
+      </button>
+      <button class="category-btn flex-shrink-0 px-4 py-2 rounded-xl border border-gray-200 text-sm font-medium bg-white transition-all" onclick="Catalog.filterCategory('elektrikal', this)">
+        ⚡ Elektrikal
+      </button>
+      <button class="category-btn flex-shrink-0 px-4 py-2 rounded-xl border border-gray-200 text-sm font-medium bg-white transition-all" onclick="Catalog.filterCategory('atk', this)">
+        📋 ATK & Kantor
+      </button>
+      <button class="category-btn flex-shrink-0 px-4 py-2 rounded-xl border border-gray-200 text-sm font-medium bg-white transition-all" onclick="Catalog.filterCategory('safety', this)">
+        🦺 Safety & APD
+      </button>
+      <button class="category-btn flex-shrink-0 px-4 py-2 rounded-xl border border-gray-200 text-sm font-medium bg-white transition-all" onclick="Catalog.filterCategory('pelumas', this)">
+        🛢️ Pelumas & Kimia
+      </button>
+    </div>
+
+    <div class="flex items-center justify-between mb-4">
+      <p class="text-sm text-gray-500"><span id="resultCount">0</span> barang ditemukan</p>
+      <select class="text-sm border border-gray-200 rounded-lg px-3 py-1.5 bg-white input-focus" onchange="Catalog.sortProducts(this.value)">
+        <option value="name">Urutkan: Nama A-Z</option>
+        <option value="stock-high">Stok Terbanyak</option>
+        <option value="stock-low">Stok Tersedikit</option>
+      </select>
+    </div>
+
+    <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+    </div>
+
+    <div id="catalogPaginationWrap" class="flex flex-col sm:flex-row items-center justify-between gap-3 mt-5">
+      <p class="text-xs text-gray-400" id="catalogPageInfo">Menampilkan 0-0 dari 0 barang</p>
+      <div id="catalogPagination" class="flex items-center gap-1"></div>
+    </div>
+
+    <div id="emptyState" class="hidden text-center py-16">
+      <div class="w-16 h-16 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+        <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+      </div>
+      <p id="emptyStateTitle" class="text-gray-500 font-medium">Barang tidak ditemukan</p>
+      <p id="emptyStateSub" class="text-gray-400 text-sm mt-1">Coba kata kunci lain atau ubah filter kategori</p>
+    </div>
+  </div>
+
+  <div id="cartOverlay" class="fixed inset-0 bg-black/40 z-40 hidden overlay" onclick="Catalog.toggleCart()"></div>
+
+  <div id="cartPanel" class="cart-panel closed fixed right-0 top-0 h-full w-full sm:w-96 bg-white z-50 shadow-2xl flex flex-col">
+    <div class="p-5 border-b border-gray-100 flex items-center justify-between bg-white">
+      <div>
+        <h2 id="cartTitle" class="font-bold text-gray-900">Keranjang Pesanan</h2>
+        <p class="text-xs text-gray-400 mt-0.5" id="cartSubtitle">0 item dipilih</p>
+      </div>
+      <button onclick="Catalog.toggleCart()" class="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+        <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3">
+      <div id="cartEmpty" class="text-center py-12">
+        <div class="w-14 h-14 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-3">
+          <svg class="w-7 h-7 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+        </div>
+        <p class="text-gray-500 font-medium text-sm">Keranjang kosong</p>
+        <p class="text-gray-400 text-xs mt-1">Tambahkan barang dari katalog</p>
+      </div>
+    </div>
+
+    <div class="p-4 border-t border-gray-100 bg-gray-50 space-y-3">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-gray-600">Total Item:</span>
+        <span id="cartTotalItems" class="font-bold text-gray-900">0 item</span>
+      </div>
+      <div id="catatanCartWrap">
+        <textarea id="catatanCart" rows="2" placeholder="Catatan untuk gudang (opsional)..." class="w-full border border-gray-200 rounded-xl px-3 py-2 text-xs input-focus resize-none bg-white"></textarea>
+      </div>
+      <button id="submitOrderBtn" onclick="Catalog.submitOrder()" disabled class="w-full btn-primary text-white font-semibold py-3.5 rounded-xl text-sm disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <span id="submitOrderBtnLabel">Kirim Permintaan</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ PAGE: QUEUE ═══════════════════════════════ -->
+<section id="page-queue" class="bg-pattern min-h-screen hidden-page">
+
+  <header class="bg-white border-b border-gray-100 sticky top-0 z-40 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 10V7"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-xs text-gray-400">Triputra Group</p>
+          <p class="font-bold text-sm text-gray-800">Status Antrean</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="window.print()" class="text-xs text-gray-500 hover:text-primary transition-colors px-3 py-1.5 rounded-lg hover:bg-primary-light font-medium flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Cetak Tiket
+        </button>
+        <a href="#" onclick="event.preventDefault(); Queue.newOrder();" class="text-xs text-gray-500 hover:text-primary transition-colors px-3 py-1.5 rounded-lg hover:bg-primary-light font-medium">
+          + Pesanan Baru
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-8">
+    <div class="grid lg:grid-cols-5 gap-6">
+
+      <div class="lg:col-span-2 slide-up">
+        <div id="freshOrderBanner" class="hidden mb-3 bg-primary-light border border-primary-mid rounded-xl px-4 py-2.5 text-xs font-semibold text-green-800 flex items-center gap-2">
+          <span>✅</span> Pesanan berhasil dikirim! Simpan atau cetak tiket ini sebagai bukti.
+        </div>
+        <div id="historyViewBanner" class="hidden mb-3 bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-xs font-semibold text-gray-500 flex items-center gap-2">
+          <span>📋</span> Melihat riwayat pesanan dari halaman utama.
+        </div>
+        <div id="ticketCard" class="ticket-card rounded-2xl p-6 mb-4 overflow-hidden">
+          <div class="text-center mb-4 pb-4 border-b border-dashed border-green-200">
+            <p id="ticketLabel" class="text-xs font-semibold text-gray-400 uppercase tracking-widest">Tiket Antrean</p>
+            <p class="text-sm font-bold text-gray-700 mt-0.5">Gudang Sparepart & ATK</p>
+            <p class="text-xs text-gray-400">Triputra Group</p>
+          </div>
+
+          <div class="text-center py-4">
+            <p class="text-xs text-gray-400 uppercase tracking-widest mb-2">Status Pesanan</p>
+            <div class="inline-flex items-center gap-2 bg-primary-light px-4 py-1.5 rounded-full">
+              <span class="w-2 h-2 rounded-full bg-primary pulse-ring"></span>
+              <span class="text-xs font-semibold text-green-800" id="statusText">Menunggu</span>
+            </div>
+          </div>
+
+          <div class="border-t border-dashed border-green-200 my-4"></div>
+
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between">
+              <span class="text-gray-400">Nama</span>
+              <span class="font-semibold text-gray-800 text-right" id="ticketNama">-</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-400">Divisi</span>
+              <span class="font-semibold text-gray-800 text-right text-xs" id="ticketDivisi">-</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-400">Keperluan</span>
+              <span class="font-semibold text-gray-800 text-right text-xs" id="ticketTujuan">-</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-400">Order ID</span>
+              <span class="font-mono text-xs font-semibold text-primary" id="ticketOrderId">-</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-400">Waktu</span>
+              <span class="text-xs text-gray-600" id="ticketTime">-</span>
+            </div>
+          </div>
+
+          <div class="border-t border-dashed border-green-200 my-4"></div>
+
+          <div>
+            <p class="text-xs text-gray-400 mb-2">Item Dipesan (<span id="ticketItemCount">0</span> jenis)</p>
+            <div id="ticketItems" class="space-y-1"></div>
+          </div>
+        </div>
+
+        <div class="space-y-2 no-print">
+          <button onclick="window.print()" class="w-full bg-gray-800 text-white font-semibold py-3 rounded-xl text-sm hover:bg-gray-700 transition-colors flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            Cetak / Simpan Tiket
+          </button>
+          <a href="#" onclick="event.preventDefault(); history.back();" class="w-full border border-gray-200 text-gray-600 font-semibold py-3 rounded-xl text-sm hover:bg-gray-50 transition-colors flex items-center justify-center gap-2">
+            ← Kembali ke Katalog
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-3 space-y-4">
+
+        <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+          <h3 class="font-bold text-gray-900 mb-4">Status Pesanan</h3>
+          <div class="flex items-center gap-0">
+            <div class="progress-step active flex flex-col items-center gap-1" id="step1">
+              <div class="step-dot"></div>
+              <p class="step-label text-xs text-gray-400 text-center mt-1">Menunggu</p>
+            </div>
+            <div class="step-line" id="line1"></div>
+            <div class="progress-step flex flex-col items-center gap-1" id="step2">
+              <div class="step-dot"></div>
+              <p class="step-label text-xs text-gray-400 text-center mt-1">Diproses</p>
+            </div>
+            <div class="step-line" id="line2"></div>
+            <div class="progress-step flex flex-col items-center gap-1" id="step3">
+              <div class="step-dot"></div>
+              <p class="step-label text-xs text-gray-400 text-center mt-1">Siap Ambil</p>
+            </div>
+            <div class="step-line" id="line3"></div>
+            <div class="progress-step flex flex-col items-center gap-1" id="step4">
+              <div class="step-dot"></div>
+              <p class="step-label text-xs text-gray-400 text-center mt-1">Selesai</p>
+            </div>
+          </div>
+
+          <div class="mt-4 p-3 bg-primary-light rounded-xl border border-primary-mid">
+            <p class="text-sm font-semibold text-green-800" id="statusMessage">⏳ Pesanan Anda sedang menunggu konfirmasi dari petugas gudang.</p>
+            <p class="text-xs text-green-700 mt-1" id="statusDetail">Mohon tunggu, petugas akan segera memproses.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- ═══════════════════════════════ PAGE: ADMIN GUDANG ═══════════════════════════════ -->
+<section id="page-gudang" class="flex hidden-page">
+
+  <aside class="sidebar-gudang fixed left-0 top-0 h-full z-30 flex flex-col">
+    <div class="p-5 border-b border-white/5">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 10V7"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-white/40 text-xs">Triputra Group</p>
+          <p class="text-white font-bold text-xs">Admin Gudang</p>
+        </div>
+      </div>
+    </div>
+
+    <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
+      <button onclick="Gudang.showTab('antrean')" class="sidebar-item-gudang active w-full text-left px-4 py-3 rounded-xl text-sm text-white/70 flex items-center gap-3" id="nav-antrean">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        Live Antrean
+        <span id="queueBadge" class="ml-auto bg-primary text-white text-xs px-2 py-0.5 rounded-full">4</span>
+      </button>
+      <button onclick="Gudang.showTab('riwayat')" class="sidebar-item-gudang w-full text-left px-4 py-3 rounded-xl text-sm text-white/70 flex items-center gap-3" id="nav-riwayat">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Riwayat Keluar
+      </button>
+      <button onclick="Gudang.showTab('stok')" class="sidebar-item-gudang w-full text-left px-4 py-3 rounded-xl text-sm text-white/70 flex items-center gap-3" id="nav-stok">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 10V7"/></svg>
+        Stok Barang
+      </button>
+    </nav>
+
+    <div class="p-3 border-t border-white/5">
+      <a href="index.html" class="sidebar-item-gudang w-full text-left px-4 py-3 rounded-xl text-sm text-white/40 flex items-center gap-3">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        Keluar
+      </a>
+    </div>
+  </aside>
+
+  <div class="main-content-gudang flex-1 ml-0 md:ml-60 min-h-screen">
+
+    <header class="bg-white border-b border-gray-100 sticky top-0 z-20 shadow-sm">
+      <div class="px-6 h-16 flex items-center justify-between">
+        <div>
+          <h1 class="font-bold text-gray-900">Dashboard Admin Gudang</h1>
+          <p class="text-xs text-gray-400" id="headerClock">-</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-1.5 text-xs text-gray-500 bg-primary-light px-3 py-1.5 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-primary pulse-dot"></span>
+            Live Mode
+          </div>
+          <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+            <span class="text-white text-xs font-bold">AG</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="p-6 grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="stat-card bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <div class="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center">
+            <svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <span class="text-xs text-orange-500 font-semibold bg-orange-50 px-2 py-0.5 rounded-full">Menunggu</span>
+        </div>
+        <p class="text-3xl font-black text-gray-900" id="statWaiting">4</p>
+        <p class="text-xs text-gray-400 mt-1">Antrean Aktif</p>
+      </div>
+      <div class="stat-card bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center">
+            <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <span class="text-xs text-blue-500 font-semibold bg-blue-50 px-2 py-0.5 rounded-full">Proses</span>
+        </div>
+        <p class="text-3xl font-black text-gray-900" id="statProcessing">1</p>
+        <p class="text-xs text-gray-400 mt-1">Sedang Diproses</p>
+      </div>
+      <div class="stat-card bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <div class="w-10 h-10 rounded-xl bg-primary-light flex items-center justify-center">
+            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <span class="text-xs text-primary font-semibold bg-primary-light px-2 py-0.5 rounded-full">Hari Ini</span>
+        </div>
+        <p class="text-3xl font-black text-gray-900" id="statDone">12</p>
+        <p class="text-xs text-gray-400 mt-1">Order Selesai</p>
+      </div>
+      <div class="stat-card bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <div class="w-10 h-10 rounded-xl bg-purple-50 flex items-center justify-center">
+            <svg class="w-5 h-5 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 10V7"/></svg>
+          </div>
+          <span class="text-xs text-purple-500 font-semibold bg-purple-50 px-2 py-0.5 rounded-full">Total</span>
+        </div>
+        <p class="text-3xl font-black text-gray-900" id="statItemsOut">28</p>
+        <p class="text-xs text-gray-400 mt-1">Item Keluar Hari Ini</p>
+      </div>
+    </div>
+
+    <div class="px-6 pb-6">
+
+      <div id="tab-antrean" class="slide-in">
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+          <div class="p-5 border-b border-gray-100 flex items-center justify-between">
+            <div>
+              <h2 class="font-bold text-gray-900">Live Antrean Permintaan</h2>
+              <p class="text-xs text-gray-400 mt-0.5">Klik pada baris untuk melihat detail dan memproses order</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="deleteSelectedOrdersBtn" onclick="Gudang.deleteSelectedOrders()" disabled class="text-xs border border-red-200 text-red-500 px-3 py-2 rounded-xl hover:bg-red-50 font-medium disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white">
+                Hapus Terpilih (<span id="selectedOrdersCount">0</span>)
+              </button>
+              <button onclick="Gudang.resetOrdersData()" class="text-xs border border-red-200 text-red-500 px-3 py-2 rounded-xl hover:bg-red-50 font-medium">
+                Reset Data
+              </button>
+              <button onclick="Gudang.refreshQueue()" class="text-xs text-primary hover:underline flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                Refresh
+              </button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead class="bg-gray-50 border-b border-gray-100">
+                <tr>
+                  <th class="text-left px-5 py-3 w-10"><input type="checkbox" id="selectAllOrders" onchange="Gudang.toggleSelectAllOrders(this.checked)" class="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary" /></th>
+                  <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Karyawan</th>
+                  <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider hidden sm:table-cell">Keperluan</th>
+                  <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider hidden md:table-cell">Item</th>
+                  <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
+                  <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="queueTableBody" class="divide-y divide-gray-50">
+              </tbody>
+            </table>
+          </div>
+          <div class="p-4 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p class="text-xs text-gray-400" id="queuePageInfo">Menampilkan 0-0 dari 0 pesanan</p>
+            <div id="queuePagination" class="flex items-center gap-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-riwayat" class="hidden slide-in">
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+          <div class="p-5 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center gap-3">
+            <div class="flex-1">
+              <h2 class="font-bold text-gray-900">Riwayat Barang Keluar</h2>
+              <p class="text-xs text-gray-400 mt-0.5">Klik nama barang untuk melihat detail karyawan yang mengambilnya</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="Gudang.resetOrdersData()" class="text-xs border border-red-200 text-red-500 px-3 py-2 rounded-xl hover:bg-red-50 font-medium">
+                Reset Data
+              </button>
+              <input type="date" id="historyDateFilter" class="text-xs border border-gray-200 rounded-lg px-3 py-1.5" onchange="Gudang.filterHistory(this.value)" />
+              <button onclick="Gudang.filterHistory('')" class="text-xs border border-gray-200 text-gray-500 px-3 py-1.5 rounded-lg hover:bg-gray-50">Semua Tanggal</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead class="bg-gray-50 border-b border-gray-100">
+                <tr>
+                  <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Tanggal</th>
+                  <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Waktu</th>
+                  <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Nama Barang</th>
+                  <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Stok Keluar</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody" class="divide-y divide-gray-50">
+              </tbody>
+            </table>
+          </div>
+          <div class="p-4 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p class="text-xs text-gray-400" id="historyPageInfo">Menampilkan 0-0 dari 0 barang</p>
+            <div id="historyPagination" class="flex items-center gap-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="historyDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center px-4">
+        <div class="modal-overlay absolute inset-0" onclick="Gudang.closeHistoryDetail()"></div>
+        <div class="relative bg-white rounded-2xl w-full max-w-6xl z-10 shadow-2xl slide-in overflow-hidden max-h-[85vh] flex flex-col">
+          <div class="p-5 border-b border-gray-100 flex items-center gap-4 flex-shrink-0 bg-gradient-to-r from-primary-light to-white">
+            <div id="historyDetailIcon" class="w-12 h-12 rounded-2xl bg-white border border-primary-mid flex items-center justify-center text-2xl flex-shrink-0 shadow-sm">📦</div>
+            <div class="flex-1 min-w-0">
+              <h3 id="historyDetailTitle" class="font-bold text-gray-900 leading-tight truncate">-</h3>
+              <p id="historyDetailSub" class="text-xs text-gray-500 mt-0.5">-</p>
+            </div>
+            <button onclick="Gudang.closeHistoryDetail()" class="p-1.5 hover:bg-white/70 rounded-lg flex-shrink-0">
+              <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="overflow-auto flex-1">
+            <table class="w-full">
+              <thead class="bg-gray-50 border-b border-gray-100 sticky top-0">
+                <tr>
+                  <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase">Nama Karyawan</th>
+                  <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase">Jabatan</th>
+                  <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase">Divisi / Sub-Divisi</th>
+                  <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase">Tanggal</th>
+                  <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase">Waktu</th>
+                  <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase">Jumlah</th>
+                  <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase">Status</th>
+                  <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="historyDetailBody" class="divide-y divide-gray-50"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-stok" class="hidden slide-in">
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+          <div class="p-5 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center gap-3">
+            <h2 class="font-bold text-gray-900 flex-1">Stok Barang Gudang</h2>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-center border border-gray-200 rounded-lg overflow-hidden">
+                <button id="stockViewListBtn" onclick="Gudang.setStockView('list')" class="text-xs px-3 py-1.5 font-semibold bg-primary text-white">☰ List</button>
+                <button id="stockViewGridBtn" onclick="Gudang.setStockView('grid')" class="text-xs px-3 py-1.5 font-semibold text-gray-500 hover:bg-gray-50">▦ Grid</button>
+              </div>
+              <button id="deleteSelectedStockBtn" onclick="Gudang.deleteSelectedStock()" disabled class="text-xs border border-red-200 text-red-500 px-3 py-2 rounded-xl hover:bg-red-50 font-medium disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white">
+                Hapus Terpilih (<span id="selectedStockCount">0</span>)
+              </button>
+              <input type="text" placeholder="Cari barang..." class="text-xs border border-gray-200 rounded-lg px-3 py-1.5 w-40" oninput="Gudang.filterStock(this.value)" />
+              <button onclick="Gudang.openImportModal()" class="text-xs border border-gray-200 text-gray-600 px-3 py-1.5 rounded-lg hover:bg-gray-50 font-semibold whitespace-nowrap">⬆ Import Barang</button>
+              <button onclick="Gudang.openAddStockModal()" class="text-xs btn-primary text-white px-3 py-1.5 rounded-lg font-semibold whitespace-nowrap">+ Tambah Barang</button>
+            </div>
+          </div>
+
+          <div id="stockListView" class="overflow-x-auto">
+            <table class="w-full">
+              <thead class="bg-gray-50 border-b border-gray-100">
+                <tr>
+                  <th class="text-left px-5 py-3 w-10"><input type="checkbox" id="selectAllStock" onchange="Gudang.toggleSelectAllStock(this.checked)" class="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary" /></th>
+                  <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Gambar</th>
+                  <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Nama Barang</th>
+                  <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase hidden md:table-cell">Kode</th>
+                  <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase hidden sm:table-cell">Kategori</th>
+                  <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Stok</th>
+                  <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Satuan</th>
+                  <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase hidden lg:table-cell">Lokasi</th>
+                  <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Status</th>
+                  <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="stockTableBody" class="divide-y divide-gray-50">
+              </tbody>
+            </table>
+          </div>
+
+          <div id="stockGridView" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 p-5"></div>
+
+          <div class="p-4 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p class="text-xs text-gray-400" id="stockPageInfo">Menampilkan 0-0 dari 0 barang</p>
+            <div id="stockPagination" class="flex items-center gap-1"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="orderModal" class="fixed inset-0 z-50 hidden flex items-center justify-center px-4">
+    <div class="modal-overlay absolute inset-0" onclick="Gudang.closeOrderModal()"></div>
+    <div class="relative bg-white rounded-2xl w-full max-w-lg z-10 shadow-2xl slide-in overflow-hidden">
+      <div class="p-5 border-b border-gray-100 flex items-center justify-between">
+        <h3 class="font-bold text-gray-900">Detail Order</h3>
+        <button onclick="Gudang.closeOrderModal()" class="p-1.5 hover:bg-gray-100 rounded-lg transition-colors">
+          <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5" id="orderModalContent"></div>
+      <div class="p-5 border-t border-gray-100 flex gap-3" id="orderModalActions"></div>
+    </div>
+  </div>
+
+
+  <div id="stockItemModal" class="fixed inset-0 z-50 hidden flex items-center justify-center px-4">
+    <div class="modal-overlay absolute inset-0" onclick="Gudang.closeStockModal()"></div>
+    <div class="relative bg-white rounded-2xl w-full max-w-lg z-10 shadow-2xl slide-in overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="p-5 border-b border-gray-100 flex items-center justify-between flex-shrink-0">
+        <h3 id="stockModalTitle" class="font-bold text-gray-900">Tambah Barang</h3>
+        <button onclick="Gudang.closeStockModal()" class="p-1.5 hover:bg-gray-100 rounded-lg">
+          <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 overflow-y-auto flex-1">
+        <div>
+          <label class="text-sm font-semibold text-gray-700 mb-1.5 block">Gambar Barang</label>
+          <div class="flex items-center gap-4">
+            <div id="stockFormImagePreviewWrap" class="w-20 h-20 rounded-xl border border-gray-200 bg-gray-50 flex items-center justify-center overflow-hidden flex-shrink-0">
+              <img id="stockFormImagePreview" src="" class="w-full h-full object-cover hidden" />
+              <svg id="stockFormImagePlaceholder" class="w-8 h-8 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14M14 8h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+            <div class="flex-1">
+              <label class="inline-block cursor-pointer text-xs border border-gray-200 text-gray-600 px-3 py-1.5 rounded-lg hover:bg-gray-50 font-medium">
+                Pilih Gambar
+                <input type="file" accept="image/*" id="stockFormImageInput" class="hidden" onchange="Gudang.handleStockImageChange(this)" />
+              </label>
+              <button type="button" onclick="Gudang.removeStockImage()" class="text-xs border border-gray-200 text-gray-500 px-3 py-1.5 rounded-lg hover:bg-gray-50 font-medium ml-2">Hapus Gambar</button>
+              <p class="text-xs text-gray-400 mt-1.5">JPG/PNG, opsional.</p>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="col-span-2">
+            <label class="text-sm font-semibold text-gray-700 mb-1.5 block">Nama Barang *</label>
+            <input type="text" id="stockFormNama" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm input-focus" placeholder="Contoh: Bearing SKF 6205" />
+          </div>
+          <div>
+            <label class="text-sm font-semibold text-gray-700 mb-1.5 block">Kode Barang *</label>
+            <input type="text" id="stockFormKode" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm input-focus" placeholder="Contoh: SP-0001" />
+          </div>
+          <div>
+            <label class="text-sm font-semibold text-gray-700 mb-1.5 block">Kategori *</label>
+            <select id="stockFormKategori" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm input-focus">
+              <option>Sparepart</option>
+              <option>Elektrikal</option>
+              <option>ATK</option>
+              <option>Safety</option>
+              <option>Pelumas</option>
+              <option>Lainnya</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-sm font-semibold text-gray-700 mb-1.5 block">Jumlah Stok *</label>
+            <input type="number" min="0" id="stockFormJumlah" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm input-focus" placeholder="0" />
+          </div>
+          <div>
+            <label class="text-sm font-semibold text-gray-700 mb-1.5 block">Satuan *</label>
+            <input type="text" id="stockFormSatuan" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm input-focus" placeholder="pcs, box, rim..." />
+          </div>
+          <div class="col-span-2">
+            <label class="text-sm font-semibold text-gray-700 mb-1.5 block">Lokasi Rak</label>
+            <input type="text" id="stockFormLokasi" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm input-focus" placeholder="Contoh: Rak A1-03" />
+          </div>
+          <div class="col-span-2">
+            <label class="text-sm font-semibold text-gray-700 mb-1.5 block">Deskripsi</label>
+            <textarea id="stockFormDeskripsi" rows="2" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm input-focus resize-none" placeholder="Catatan/spesifikasi tambahan (opsional)"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="p-5 border-t border-gray-100 flex gap-3 flex-shrink-0">
+        <button onclick="Gudang.closeStockModal()" class="flex-1 border border-gray-200 text-gray-600 font-semibold py-2.5 rounded-xl text-sm hover:bg-gray-50">Batal</button>
+        <button onclick="Gudang.saveStockItem()" class="flex-1 btn-primary text-white font-semibold py-2.5 rounded-xl text-sm">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="importStockModal" class="fixed inset-0 z-50 hidden flex items-center justify-center px-4">
+    <div class="modal-overlay absolute inset-0" onclick="Gudang.closeImportModal()"></div>
+    <div class="relative bg-white rounded-2xl w-full max-w-lg z-10 shadow-2xl slide-in overflow-hidden">
+      <div class="p-5 border-b border-gray-100 flex items-center justify-between">
+        <h3 class="font-bold text-gray-900">Import Barang</h3>
+        <button onclick="Gudang.closeImportModal()" class="p-1.5 hover:bg-gray-100 rounded-lg">
+          <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5">
+        <div class="bg-primary-light border border-primary-mid rounded-xl p-4 mb-4 flex items-start gap-3">
+          <svg class="w-5 h-5 text-primary flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-6 4h6m2 5H7a2 2 0 01-2-2V4a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V20a2 2 0 01-2 2z"/></svg>
+          <div class="text-xs text-green-800">
+            Belum punya file-nya? Unduh template Excel dulu supaya kolom tidak salah urutan, isi datanya, lalu upload lagi di sini.
+            <button onclick="Gudang.downloadStockTemplate()" class="block mt-2 font-semibold text-primary hover:underline">⬇ Unduh Template Excel (.xlsx)</button>
+          </div>
+        </div>
+        <p class="text-xs text-gray-500 mb-2">
+          Kolom yang wajib ada di file Excel (urutan bebas, nama kolom harus sama):<br />
+          <span class="font-mono bg-gray-50 border border-gray-200 rounded px-1.5 py-0.5 inline-block mt-1 leading-relaxed">nama barang, kode barang, kategori, stok, satuan, lokasi, deskripsi</span>
+        </p>
+        <label class="mt-3 flex flex-col items-center justify-center gap-2 border-2 border-dashed border-gray-200 rounded-xl px-4 py-6 cursor-pointer hover:border-primary hover:bg-primary-light/30 transition-colors">
+          <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M12 12v9m0-9l-3 3m3-3l3 3"/></svg>
+          <span id="importFileLabel" class="text-sm text-gray-500">Klik untuk pilih file Excel (.xlsx / .xls)</span>
+          <input type="file" id="importFileInput" accept=".xlsx,.xls" class="hidden" onchange="Gudang.handleImportFileChange(this)" />
+        </label>
+        <p id="importError" class="text-red-500 text-xs mt-2 hidden"></p>
+      </div>
+      <div class="p-5 border-t border-gray-100 flex gap-3">
+        <button onclick="Gudang.closeImportModal()" class="flex-1 border border-gray-200 text-gray-600 font-semibold py-2.5 rounded-xl text-sm hover:bg-gray-50">Batal</button>
+        <button onclick="Gudang.submitImport()" class="flex-1 btn-primary text-white font-semibold py-2.5 rounded-xl text-sm">Import Sekarang</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ PAGE: ADMIN HR ═══════════════════════════════ -->
+<section id="page-hr" class="flex hidden-page">
+
+  <aside class="sidebar-hr fixed left-0 top-0 h-full z-30 flex flex-col">
+    <div class="p-5 border-b border-white/5">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-indigo-500 flex items-center justify-center">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-white/40 text-xs">Triputra Group</p>
+          <p class="text-white font-bold text-xs">Personalia (HR)</p>
+        </div>
+      </div>
+    </div>
+
+    <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
+      <button onclick="HR.showTab('karyawan')" class="sidebar-item-hr active w-full text-left px-4 py-3 rounded-xl text-sm text-white/70 flex items-center gap-3" id="nav-karyawan">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        Data Karyawan
+      </button>
+      <button onclick="HR.showTab('shift')" class="sidebar-item-hr w-full text-left px-4 py-3 rounded-xl text-sm text-white/70 flex items-center gap-3" id="nav-shift">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Shift Operasional
+      </button>
+    </nav>
+
+    <div class="p-3 border-t border-white/5">
+      <a href="index.html" class="sidebar-item-hr w-full text-left px-4 py-3 rounded-xl text-sm text-white/40 flex items-center gap-3">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        Keluar
+      </a>
+    </div>
+  </aside>
+
+  <div class="main-content-hr flex-1 ml-0 md:ml-60 min-h-screen">
+
+    <header class="bg-white border-b border-gray-100 sticky top-0 z-20 shadow-sm">
+      <div class="px-6 h-16 flex items-center justify-between">
+        <div>
+          <h1 class="font-bold text-gray-900">Dashboard Personalia (HR)</h1>
+          <p class="text-xs text-gray-400">Manajemen Data Karyawan & Organisasi</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="HR.openImportModal()" class="border border-gray-200 text-gray-600 text-sm font-semibold px-4 py-2 rounded-xl flex items-center gap-2 hover:bg-gray-50">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
+            Import Karyawan
+          </button>
+          <button onclick="HR.openAddModal()" class="btn-indigo text-white text-sm font-semibold px-4 py-2 rounded-xl flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+            Tambah Karyawan
+          </button>
+          <div class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center">
+            <span class="text-white text-xs font-bold">HR</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="p-6 grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="stat-card bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center mb-3">
+          <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        </div>
+        <p class="text-3xl font-black text-gray-900" id="statTotal">15</p>
+        <p class="text-xs text-gray-400 mt-1">Total Karyawan</p>
+      </div>
+      <div class="stat-card bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-primary-light flex items-center justify-center mb-3">
+          <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+        </div>
+        <p class="text-3xl font-black text-gray-900" id="statDivisiAktif">3</p>
+        <p class="text-xs text-gray-400 mt-1">Divisi Aktif</p>
+      </div>
+      <div class="stat-card bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-yellow-50 flex items-center justify-center mb-3">
+          <svg class="w-5 h-5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <p class="text-3xl font-black text-gray-900">4</p>
+        <p class="text-xs text-gray-400 mt-1">Shift Operasional</p>
+      </div>
+      <div class="stat-card bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center mb-3">
+          <svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+        </div>
+        <p class="text-3xl font-black text-gray-900" id="statJabatanTerdaftar">12</p>
+        <p class="text-xs text-gray-400 mt-1">Jabatan Terdaftar</p>
+      </div>
+    </div>
+
+    <div class="px-6 pb-6">
+
+      <div id="tab-karyawan" class="slide-in">
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+          <div class="p-5 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center gap-3">
+            <h2 class="font-bold text-gray-900 flex-1">Data Karyawan</h2>
+            <div class="flex items-center gap-2">
+              <button id="deleteSelectedBtn" onclick="HR.deleteSelectedKaryawan()" disabled class="text-xs border border-red-200 text-red-500 px-3 py-2 rounded-xl hover:bg-red-50 font-medium disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white">
+                Hapus Terpilih (<span id="selectedCount">0</span>)
+              </button>
+              <input type="text" id="searchKaryawan" placeholder="Cari nama / NIK..." class="text-sm border border-gray-200 rounded-xl px-3 py-2 input-focus w-48" oninput="HR.filterKaryawan(this.value)" />
+              <select id="filterDivisi" class="text-sm border border-gray-200 rounded-xl px-3 py-2 input-focus" onchange="HR.filterKaryawan(document.getElementById('searchKaryawan').value)">
+                <option value="">Semua Divisi</option>
+                <option>Divisi Spinning</option>
+                <option>Divisi Denim</option>
+                <option>Divisi Umum</option>
+              </select>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead class="bg-gray-50 border-b border-gray-100">
+                <tr>
+                  <th class="text-left px-5 py-3 w-10"><input type="checkbox" id="selectAllKaryawan" onchange="HR.toggleSelectAll(this.checked)" class="w-4 h-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500" /></th>
+                  <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">NIK</th>
+                  <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Nama</th>
+                  <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase hidden sm:table-cell">Divisi</th>
+                  <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase hidden md:table-cell">Jabatan</th>
+                  <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase hidden lg:table-cell">Shift</th>
+                  <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="karyawanTableBody" class="divide-y divide-gray-50"></tbody>
+            </table>
+          </div>
+          <div class="p-4 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p class="text-xs text-gray-400" id="karyawanPageInfo">Menampilkan 0-0 dari 0 karyawan</p>
+            <div id="karyawanPagination" class="flex items-center gap-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-shift" class="hidden slide-in">
+        <div id="shiftGrid" class="grid sm:grid-cols-3 gap-4"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="karyawanModal" class="fixed inset-0 z-50 hidden flex items-center justify-center px-4">
+    <div class="modal-overlay absolute inset-0" onclick="HR.closeKaryawanModal()"></div>
+    <div class="relative bg-white rounded-2xl w-full max-w-lg z-10 shadow-2xl slide-in overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="p-5 border-b border-gray-100 flex items-center justify-between flex-shrink-0">
+        <h3 id="hrModalTitle" class="font-bold text-gray-900">Tambah Karyawan</h3>
+        <button onclick="HR.closeKaryawanModal()" class="p-1.5 hover:bg-gray-100 rounded-lg">
+          <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto flex-1">
+        <div class="grid grid-cols-2 gap-4">
+          <div class="col-span-2">
+            <label class="text-sm font-semibold text-gray-700 mb-1.5 block">Nama Lengkap *</label>
+            <input type="text" id="formNama" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm input-focus" placeholder="Nama lengkap karyawan" />
+          </div>
+          <div>
+            <label class="text-sm font-semibold text-gray-700 mb-1.5 block">NIK *</label>
+            <input type="text" id="formNIK" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm input-focus" placeholder="TRP-XXX" />
+          </div>
+          <div>
+            <label class="text-sm font-semibold text-gray-700 mb-1.5 block">Shift</label>
+            <select id="formShift" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm input-focus">
+              <option>NS</option>
+              <option>A</option>
+              <option>B</option>
+              <option>C</option>
+            </select>
+          </div>
+          <div class="col-span-2">
+            <label class="text-sm font-semibold text-gray-700 mb-1.5 block">Divisi *</label>
+            <select id="formDivisi" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm input-focus">
+              <option>Divisi Spinning</option>
+              <option>Divisi Denim</option>
+              <option>Divisi Umum</option>
+            </select>
+          </div>
+          <div class="col-span-2">
+            <label class="text-sm font-semibold text-gray-700 mb-1.5 block">Sub-Divisi</label>
+            <input type="text" id="formSubDivisi" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm input-focus" placeholder="Contoh: Mekanik, Elektrikal..." />
+          </div>
+          <div>
+            <label class="text-sm font-semibold text-gray-700 mb-1.5 block">Jabatan *</label>
+            <input type="text" id="formJabatan" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm input-focus" placeholder="Jabatan karyawan" />
+          </div>
+          <div>
+            <label class="text-sm font-semibold text-gray-700 mb-1.5 block">Pos Kerja</label>
+            <input type="text" id="formPosKerja" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm input-focus" placeholder="Lokasi pos kerja" />
+          </div>
+          <div class="col-span-2">
+            <label class="text-sm font-semibold text-gray-700 mb-1.5 block">No. Telepon</label>
+            <input type="text" id="formTelp" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm input-focus" placeholder="08xx-xxxx-xxxx" />
+          </div>
+        </div>
+      </div>
+      <div class="p-5 border-t border-gray-100 flex gap-3 flex-shrink-0">
+        <button onclick="HR.closeKaryawanModal()" class="flex-1 border border-gray-200 text-gray-600 font-semibold py-2.5 rounded-xl text-sm hover:bg-gray-50">Batal</button>
+        <button onclick="HR.saveKaryawan()" class="flex-1 btn-indigo text-white font-semibold py-2.5 rounded-xl text-sm">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="importKaryawanModal" class="fixed inset-0 z-50 hidden flex items-center justify-center px-4">
+    <div class="modal-overlay absolute inset-0" onclick="HR.closeImportModal()"></div>
+    <div class="relative bg-white rounded-2xl w-full max-w-lg z-10 shadow-2xl slide-in overflow-hidden">
+      <div class="p-5 border-b border-gray-100 flex items-center justify-between">
+        <h3 class="font-bold text-gray-900">Import Karyawan</h3>
+        <button onclick="HR.closeImportModal()" class="p-1.5 hover:bg-gray-100 rounded-lg">
+          <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5">
+        <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 mb-4 flex items-start gap-3">
+          <svg class="w-5 h-5 text-indigo-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-6 4h6m2 5H7a2 2 0 01-2-2V4a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V20a2 2 0 01-2 2z"/></svg>
+          <div class="text-xs text-indigo-800">
+            Cocok untuk import data karyawan dalam jumlah besar (ratusan–ribuan baris). Unduh template Excel dulu supaya kolom tidak salah urutan, isi datanya, lalu upload lagi di sini.
+            <button onclick="HR.downloadKaryawanTemplate()" class="block mt-2 font-semibold text-indigo-600 hover:underline">⬇ Unduh Template Excel (.xlsx)</button>
+          </div>
+        </div>
+        <p class="text-xs text-gray-500 mb-2">
+          Kolom yang wajib ada di file Excel (urutan bebas, nama kolom harus sama):<br />
+          <span class="font-mono bg-gray-50 border border-gray-200 rounded px-1.5 py-0.5 inline-block mt-1 leading-relaxed">nik, nama, divisi, sub divisi, jabatan, pos kerja, shift, telepon</span><br />
+          <span class="text-gray-400">Divisi harus salah satu: Divisi Spinning, Divisi Denim, Divisi Umum. Shift harus salah satu: NS, A, B, C.</span>
+        </p>
+        <label class="mt-3 flex flex-col items-center justify-center gap-2 border-2 border-dashed border-gray-200 rounded-xl px-4 py-6 cursor-pointer hover:border-indigo-400 hover:bg-indigo-50/30 transition-colors">
+          <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M12 12v9m0-9l-3 3m3-3l3 3"/></svg>
+          <span id="importKaryawanFileLabel" class="text-sm text-gray-500">Klik untuk pilih file Excel (.xlsx / .xls)</span>
+          <input type="file" id="importKaryawanFileInput" accept=".xlsx,.xls" class="hidden" onchange="HR.handleImportFileChange(this)" />
+        </label>
+        <p id="importKaryawanError" class="text-red-500 text-xs mt-2 hidden"></p>
+      </div>
+      <div class="p-5 border-t border-gray-100 flex gap-3">
+        <button onclick="HR.closeImportModal()" class="flex-1 border border-gray-200 text-gray-600 font-semibold py-2.5 rounded-xl text-sm hover:bg-gray-50">Batal</button>
+        <button onclick="HR.submitImport()" class="flex-1 btn-indigo text-white font-semibold py-2.5 rounded-xl text-sm">Import Sekarang</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SCRIPT: Admin (gate) ═══════════════════════════════ -->
+<script src="js/admin.js"></script>
+
+<!-- ═══════════════════════════════ SCRIPT: Loket (pesan) ═══════════════════════════════ -->
+<script src="js/loket.js"></script>
+
+<!-- ═══════════════════════════════ SCRIPT: Catalog ═══════════════════════════════ -->
+<script src="js/catalog.js"></script>
+
+<!-- ═══════════════════════════════ SCRIPT: Queue ═══════════════════════════════ -->
+<script src="js/queue.js"></script>
+
+<!-- ═══════════════════════════════ SCRIPT: Gudang ═══════════════════════════════ -->
+<script src="js/gudang.js"></script>
+
+<!-- ═══════════════════════════════ SCRIPT: HR ═══════════════════════════════ -->
+<script src="js/hr.js"></script>
+
+<!-- ═══════════════════════════════ ROUTER ═══════════════════════════════ -->
+<script src="js/router.js"></script>
+
+</body>
+</html>
